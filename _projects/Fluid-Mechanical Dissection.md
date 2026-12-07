@@ -2,7 +2,7 @@
 layout: project
 title: Fluid-Mechanical Dissection
 description: "Fluid-mechanical dissection project for MAE3230"
-image: /assets/images/placeholder.png
+image: /assets/images/1.png
 ---
 
 
@@ -12,7 +12,9 @@ Topic of Interest: 6 DOF Autonomous Underwater Vehicle
 By: Ei Thiri Kyaw, Badia Syed, Suri Skomra, Nayana Zachariah, Catherine Seo
 
 
-**Figure 1:** The six degree of freedom autonomous underwater vehicle studied in this project
+<p align="center">
+  <img src="/assets/images/1.png" alt="AUV project image" width="600">
+</p>
 
 Abstract: For this project, we aim to investigate the dynamics and control of a six-degree-of-freedom autonomous underwater vehicle (AUV), with a particular focus on its yaw motion. We chose this project because AUVs are widely used for ocean exploration and provide an interesting application of system dynamics and control theory. We plan to develop a mathematical model of the vehicle’s yaw dynamics, analyze its open-loop behavior, and investigate feedback control strategies for stability and command following. Additionally, we aim to examine how external disturbances, such as ocean currents, affect the vehicle’s motion and evaluate how effectively the controller rejects these disturbances.
 
@@ -31,7 +33,9 @@ For a well-designed submarine, when the center of buoyancy (CoB) is above the ce
 Cornell University Autonomous Underwater Vehicle Project Team, from which we got data, uses a Linear Quadratic Regulator controller, and we used a PD-equivalent system to derive our ODE since LQR uses angular position as its feedback state. 
 
 
-**Figure 2:** AUV prepared for deployment before entering the water
+<p align="center">
+  <img src="/assets/images/2.png" alt="AUV project image" width="600">
+</p>
 
 ## Equations of Motion 
 An autonomous underwater vehicle (AUV) operates with six degrees of freedom, consisting of three translational motions (surge, sway, and heave) and three rotational motions (roll, pitch, and yaw). For the purposes of this study, we focused on the yaw motion of the vehicle, which describes its rotation about the vertical axis. This allows us to simplify the dynamic model by isolating the forces and moments that contribute to changes in the vehicle's heading.
@@ -61,14 +65,20 @@ Is2(s)+bs(s)=T(s)
 
 Transfer function: outputinput=angular positionapplied torque=(s)T(s)=1Is2+bs
 
-**Figure 3:** Conceptual closed loop yaw control diagram
+<p align="center">
+  <img src="/assets/images/3.png" alt="AUV project image" width="600">
+</p>
  
 
 
 
-**Figure 4:** Closed-loop Simulink model of the autonomous underwater vehicle’s yaw dynamics incorporating proportional-derivative (PD) feedback control, feedforward torque, rotational inertia, and hydrodynamic damping.
+<p align="center">
+  <img src="/assets/images/4.png" alt="AUV project image" width="600">
+</p>
 
-**Figure 5:** Comparison of commanded, simulated, and experimentally measured yaw angles under a sinusoidal heading input at a frequency of 0.5 Hz. Yellow: Commanded yaw angle (reference input). Blue: Simulated yaw angle obtained from the mathematical model. Orange: Experimentally measured yaw angle.
+<p align="center">
+  <img src="/assets/images/5.png" alt="AUV project image" width="600">
+</p>
 
 ## Open Loop Analysis
 ODE: Id2dt2+bddt=𝜏(t) 
@@ -105,7 +115,9 @@ I+b=(t)
 0+bss=
 ss=/b
 
-**Figure 6:** Open loop response to a unit step torque input. Left: heading increases over time. Right: angular velocity approaches its steady state value of 0.07184 rad/s, shown by the dashed line.
+<p align="center">
+  <img src="/assets/images/6.png" alt="AUV project image" width="600">
+</p>
 G(s)=113.32s2+13.92s
 
 G(s)=113.92s(0.957s+1)
@@ -125,14 +137,20 @@ Set T(s) = 1 Nms
 (t)= 1b(1-e)-(b/I  )t
 
 
-**Figure 7:** Open loop heading response to a unit torque impulse. The heading settles at a new value as damping brings the angular velocity to 0.
+<p align="center">
+  <img src="/assets/images/7.png" alt="AUV project image" width="600">
+</p>
 The submarine starts rotating due to the initial applied angular impulse. The damping starts to reduce its rotational velocity until eventually it is not rotating..
 However, it settles at a different heading from its original heading.
 
 
-**Figure 8:** Open loop plant magnitude response versus frequency
+<p align="center">
+  <img src="/assets/images/8.png" alt="AUV project image" width="600">
+</p>
 
-**Figure 9:** Open loop plant phase response versus frequency 
+<p align="center">
+  <img src="/assets/images/9.png" alt="AUV project image" width="600">
+</p>
 
 
 ## State Space
@@ -149,14 +167,18 @@ x2 = -bIx2 + 1I(t)
 These equations can then be written in matrix form:
 
 
-
+<p align="center">
+  <img src="/assets/images/10.png" alt="AUV project image" width="600">
+</p>
 
 
 
 Because the output is the heading angle, y = x1, the output equation is as follows: 
 
 
-
+<p align="center">
+  <img src="/assets/images/11.png" alt="AUV project image" width="600">
+</p>
 
 
 This model shows how the applied torque affects the submarine's yaw rate and, in turn, its heading angle. The damping term opposes the yaw rate, while the inertia determines how strongly the submarine accelerates in response to torque. 
@@ -166,22 +188,32 @@ This model shows how the applied torque affects the submarine's yaw rate and, in
 Proportional (P) Controller
 To control our heading, we need some type of feedback controller. We began with using a simpler P-controller. Error is defined as e(t)=r(t) - (t). The proportional controller produces a control signal defined as u(t)=Kpe(t). Setting this equal to our equation of motion, Id2dt2+bddt=u(t), and using Laplace transformations, the closed loop transfer function is GCL(s)=KPIs2+bs+KP. When compared the standard second order transfer function, we get that n=KpI and =b2IKp . The transfer function for the control effort, GU(s)=U(s)ref(s)=K(Is2+bs)Is2+bs+KP and umax=Kp(ref-(0)), since (0)=0, then umax=Kpref.  
 
-**Figure 10:** Closed loop block diagram of the AUV yaw system with proportional control and unity negative feedback
+<p align="center">
+  <img src="/assets/images/12.png" alt="AUV project image" width="600">
+</p>
 
 I experimented with different values of KP  to achieve a rise time, tr0.75 s, with ref=1 rad. I was able to achieve this with  KP  42. The steady state error was 0. But, it’s important to note that the percentage max overshoot was 38.0118% at KP = 42, which of course only increases as we increase KP and the system becomes more unstable. Additionally the settling time is ts=7.5716 s at KP = 42.
 
-**Figure 11:** Closed loop heading response (top) and control effort(bottom) for the proportional controller with Kp = 42. 
+<p align="center">
+  <img src="/assets/images/13.png" alt="AUV project image" width="600">
+</p>
 
 Proportional-Derivative (PD) Controller
 Our overshoot is still quite high, so we tried changing the controller to a PD-controller to reduce it. Our new controller is defined as u(t)=Kp(r(t) - (t))+Kd(-d(t)dt). Setting this equal to our equation of motion, Id2dt2+bddt=u(t), and using Laplace transformations, we get the new closed loop transfer function, GCL(s)=KpIs2+(b+Kd)s+Kp. Our control effort transfer function is defined as GU(s)=KP(Is2+bs)Is2+(b+Kd)s+Kp. 
  
-**Figure 12:** Closed-loop block diagram of the AUV yaw system with a proportional-derivative (PD) controller. Proportional feedback uses the heading error, while derivative feedback uses the yaw rate.
+<p align="center">
+  <img src="/assets/images/14.png" alt="AUV project image" width="600">
+</p>
 
 Adding a derivative controller will reduce overshoot but it also increases rise time. So, my new criteria is tr1 s and % MO10%. I used the same reference input of 1 radian. I tried to keep my KP=42 which is the boundary I found in the last question but this was difficult with the criteria I wanted to achieve. I found that KP=47 and KD=17 worked well to achieve both goals. If I wanted 0% overshoot while keeping KP=42, I needed a minimum value of KD=31. 
 
-**Figure 13:** Closed-loop heading response (top) and control effort (bottom) for the PD controller with Kp=47, Kd=16, and a 1-rad reference input. 
+<p align="center">
+  <img src="/assets/images/15.png" alt="AUV project image" width="600">
+</p>
 
-**Figure 14:** Closed-loop heading response (top) and control effort (bottom) for the PD controller with Kp=42, Kd=31, and a 1radian reference input. 
+<p align="center">
+  <img src="/assets/images/16.png" alt="AUV project image" width="600">
+</p>
 
 Overall, the PD-controller works much better than just the P-controller alone because the PD controller finds a good balance between the percent overshoot, the settling time, and rise time. We would need a bit more specific information to limit the max control effort and that may help us figure out if we should further look into a proportional-integral controller or proportional-integral-derivative controller. 	
 
