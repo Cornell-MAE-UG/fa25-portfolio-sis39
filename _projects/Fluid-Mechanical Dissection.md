@@ -34,7 +34,7 @@ Cornell University Autonomous Underwater Vehicle Project Team, from which we got
 
 
 <p align="center">
-  <img src="/assets/images/2.png" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/2.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
 ## Equations of Motion 
@@ -66,18 +66,18 @@ Is2(s)+bs(s)=T(s)
 Transfer function: outputinput=angular positionapplied torque=(s)T(s)=1Is2+bs
 
 <p align="center">
-  <img src="/assets/images/3.png" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/3.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
  
 
 
 
 <p align="center">
-  <img src="/assets/images/4.png" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/4.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
 <p align="center">
-  <img src="/assets/images/5.png" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/5.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
 ## Open Loop Analysis
@@ -116,7 +116,7 @@ I+b=(t)
 ss=/b
 
 <p align="center">
-  <img src="/assets/images/6.png" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/6.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 G(s)=113.32s2+13.92s
 
@@ -138,18 +138,18 @@ Set T(s) = 1 Nms
 
 
 <p align="center">
-  <img src="/assets/images/7.png" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/7.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 The submarine starts rotating due to the initial applied angular impulse. The damping starts to reduce its rotational velocity until eventually it is not rotating..
 However, it settles at a different heading from its original heading.
 
 
 <p align="center">
-  <img src="/assets/images/8.png" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/8.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
 <p align="center">
-  <img src="/assets/images/9.png" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/9.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
 
@@ -168,7 +168,7 @@ These equations can then be written in matrix form:
 
 
 <p align="center">
-  <img src="/assets/images/10.png" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/10.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
 
@@ -177,7 +177,7 @@ Because the output is the heading angle, y = x1, the output equation is as follo
 
 
 <p align="center">
-  <img src="/assets/images/11.png" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/11.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
 
@@ -189,30 +189,30 @@ Proportional (P) Controller
 To control our heading, we need some type of feedback controller. We began with using a simpler P-controller. Error is defined as e(t)=r(t) - (t). The proportional controller produces a control signal defined as u(t)=Kpe(t). Setting this equal to our equation of motion, Id2dt2+bddt=u(t), and using Laplace transformations, the closed loop transfer function is GCL(s)=KPIs2+bs+KP. When compared the standard second order transfer function, we get that n=KpI and =b2IKp . The transfer function for the control effort, GU(s)=U(s)ref(s)=K(Is2+bs)Is2+bs+KP and umax=Kp(ref-(0)), since (0)=0, then umax=Kpref.  
 
 <p align="center">
-  <img src="/assets/images/12.png" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/12.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
 I experimented with different values of KP  to achieve a rise time, tr0.75 s, with ref=1 rad. I was able to achieve this with  KP  42. The steady state error was 0. But, it’s important to note that the percentage max overshoot was 38.0118% at KP = 42, which of course only increases as we increase KP and the system becomes more unstable. Additionally the settling time is ts=7.5716 s at KP = 42.
 
 <p align="center">
-  <img src="/assets/images/13.png" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/13.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
 Proportional-Derivative (PD) Controller
 Our overshoot is still quite high, so we tried changing the controller to a PD-controller to reduce it. Our new controller is defined as u(t)=Kp(r(t) - (t))+Kd(-d(t)dt). Setting this equal to our equation of motion, Id2dt2+bddt=u(t), and using Laplace transformations, we get the new closed loop transfer function, GCL(s)=KpIs2+(b+Kd)s+Kp. Our control effort transfer function is defined as GU(s)=KP(Is2+bs)Is2+(b+Kd)s+Kp. 
  
 <p align="center">
-  <img src="/assets/images/14.png" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/14.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
 Adding a derivative controller will reduce overshoot but it also increases rise time. So, my new criteria is tr1 s and % MO10%. I used the same reference input of 1 radian. I tried to keep my KP=42 which is the boundary I found in the last question but this was difficult with the criteria I wanted to achieve. I found that KP=47 and KD=17 worked well to achieve both goals. If I wanted 0% overshoot while keeping KP=42, I needed a minimum value of KD=31. 
 
 <p align="center">
-  <img src="/assets/images/15.png" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/15.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
 <p align="center">
-  <img src="/assets/images/16.png" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/16.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
 Overall, the PD-controller works much better than just the P-controller alone because the PD controller finds a good balance between the percent overshoot, the settling time, and rise time. We would need a bit more specific information to limit the max control effort and that may help us figure out if we should further look into a proportional-integral controller or proportional-integral-derivative controller. 	
