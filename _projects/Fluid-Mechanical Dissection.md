@@ -13,7 +13,7 @@ By: Ei Thiri Kyaw, Badia Syed, Suri Skomra, Nayana Zachariah, Catherine Seo
 
 
 <p align="center">
-  <img src="/assets/images/1.png" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/1.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
 Abstract: For this project, we aim to investigate the dynamics and control of a six-degree-of-freedom autonomous underwater vehicle (AUV), with a particular focus on its yaw motion. We chose this project because AUVs are widely used for ocean exploration and provide an interesting application of system dynamics and control theory. We plan to develop a mathematical model of the vehicle’s yaw dynamics, analyze its open-loop behavior, and investigate feedback control strategies for stability and command following. Additionally, we aim to examine how external disturbances, such as ocean currents, affect the vehicle’s motion and evaluate how effectively the controller rejects these disturbances.
