@@ -9,4 +9,6 @@ permalink: /cv/
 
 [Visit my LinkedIn profile](https://www.linkedin.com/in/suri-skomra-ba0838288/)
 
-[Visit my Engineering and Art Portfolio](https://surirene2.wixsite.com/suriportfolio1)
+[Visit my Engineering and Art Portfolio](https://suriirene2.wixsite.com/suriportfolio1)
+
+
