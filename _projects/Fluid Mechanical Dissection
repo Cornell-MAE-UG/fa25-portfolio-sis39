@@ -1,1 +1,10 @@
+---
+layout: project
+title: Fluid Mechanical Dissection
+image: /assets/images/Dissection.png
+---
+For our fluid mechanics dissection project, we took apart a string trimmer and focused on its carburetor, especially the venturi. Suri and I separated the carburetor from the engine’s cylinder head and disassembled its main components, including the fuel bulb, diaphragm pump, fuel pump, and venturi. Nayana and I measured the diameters of the carburetor’s entrance and throat. I also worked on the calculations and assumptions, contributed to the voiceover, and edited the video. Nayana and I narrated the disassembly section, with her covering the first half and me covering the second.
 
+This project helped me connect what we learned about carburetors in Chapter 5 to how the parts work together in a real machine. Taking the carburetor apart made its components and their roles easier to understand. The calculations also helped me see which variables—such as airflow rate and pressure change—are needed when designing a venturi for specific operating conditions.
+
+[![Video thumbnail](Video.png)](https://www.youtube.com/watch?v=PMFa5N98xlY)
