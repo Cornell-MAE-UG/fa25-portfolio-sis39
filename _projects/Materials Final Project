@@ -3,3 +3,7 @@ layout: project
 title: Materials Final Project
 image: /assets/images/Dissection.png
 ---
+
+<p align="center">
+  <img src="{{ '/assets/images/Hand.png' | relative_url }}" alt="AUV project image" width="600">
+</p>
