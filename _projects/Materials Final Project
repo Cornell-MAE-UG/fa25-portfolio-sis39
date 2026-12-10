@@ -4,14 +4,14 @@ title: Materials Final Project
 image: /assets/images/dos.png
 ---
 
-# Baseline Design Results 
+<h1>Baseline Design Results</h1>
 
-## Hand Calculations:
+<h2>Hand Calculations:</h2>
 <p align="center">
   <img src="{{ '/assets/images/11.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
-## Baseline Design:
+<h2>Baseline Design:</h2>
 The baseline ANSYS model predicted a maximum Z-direction normal stress of 151.8 ksi and a maximum total deformation of 0.544 in near the loaded end.
 <p align="center">
   <img src="{{ '/assets/images/12.png' | relative_url }}" alt="AUV project image" width="600">
