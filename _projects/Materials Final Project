@@ -29,42 +29,42 @@ The baseline ANSYS model predicted a maximum Z-direction normal stress of 151.8 
   <img src="{{ '/assets/images/15.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
-# Questions
+</h1>Questions</h1>
 1. How do the FEM and hand-calculated maximum normal stresses compare? If they differ significantly, why?
 The hand calculation predicted a maximum normal stress of 35.56 ksi, while the ANSYS model showed a maximum Z-direction normal stress of 151.8 ksi near the drive. The ANSYS value is higher because the hand calculation models the wrench as a simple beam, while the ANSYS model includes the drive–handle junction, where stress may concentrate. The peak may also depend on the mesh, so further mesh refinement would be needed to check it.
 
 2. How do the FEM and hand-calculated displacements compare? If they differ, why?
 The hand calculation predicted a load-point deflection of 0.421 in, while ANSYS showed a maximum total deformation of 0.544 in near the loaded end. One contributing difference is that the ANSYS model used Structural Steel with a Young’s modulus of 200 GPa, while the hand calculation used 220.6 GPa. The lower modulus in ANSYS makes the model more flexible and increases its predicted deformation. The ANSYS value is the maximum total deformation; the displacement at the exact load point has not been checked separately.
 
-# My Design
+</h1>My Design</h1>
 These calculations use a simplified uniform handle as a first-cut model. The final CAD design includes a widened head and fillets, so its local stresses and deflection were assessed using ANSYS. The crack calculation assumes an edge-crack geometry factor of 1.12.
 
 <p align="center">
   <img src="{{ '/assets/images/16.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
-## 1. CAD Design:
+</h2>1. CAD Design:</h2>
 
 <p align="center">
   <img src="{{ '/assets/images/haha.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
-## 2. Material Description and Mechanical Properties
+</h2>2. Material Description and Mechanical Properties</h2>
 The revised wrench uses annealed Ti-6Al-4V titanium alloy. For the preliminary hand calculations, I used a Young’s modulus of 16.1106 psi and a yield strength of 114 ksi. At 105 cycles and a stress ratio of R=-1, Granta reported a fatigue strength range of 60.2–78.3 ksi. Granta also reported a fracture toughness range of 76.4–97.4 ksi·√in. I used the lower values of these ranges for the preliminary safety checks. The ANSYS model used the annealed Ti-6Al-4V material with a Young’s modulus of approximately 111.24 GPa. The material density used in ANSYS was 4,429 kg/m³, or approximately 0.160 lb/in³.
 
-## 3. Diagram communicating how loads and boundary conditions were applied to model
+</h2>3. Diagram communicating how loads and boundary conditions were applied to model</h2>
 
 <p align="center">
   <img src="{{ '/assets/images/boof.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
 
-## 4. Contour plot of maximum normal stress from FEM
+</h2>4. Contour plot of maximum normal stress from FEM</h2>
 <p align="center">
   <img src="{{ '/assets/images/uno.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
-## 5. Summarize results from FEM calculation showing maximum normal stress (anywhere) and load point deflection
+</h2>5. Summarize results from FEM calculation showing maximum normal stress (anywhere) and load point deflection</h2>
 The FEM analysis predicted a maximum X-direction normal stress of 310.86 MPa (45.1 ksi) and a minimum of −312.78 MPa (−45.4 ksi). The maximum total deformation was 0.032484 m (1.279 in) at the loaded end of the handle. This is greater than the 1 in target, although displacement at the center of the loaded face was not checked separately. Using the magnitude of the largest X-direction normal stress, 45.4 ksi, and the lower Granta fatigue strength of 60.2 ksi gives a preliminary fatigue stress ratio of 60.2/45.4 = 1.33, below the required factor of 1.5. This is a simplified check; further analysis is needed to assess fatigue, yielding, and crack growth for the final geometry.
 
 <p align="center">
@@ -75,13 +75,13 @@ The FEM analysis predicted a maximum X-direction normal stress of 310.86 MPa (45
   <img src="{{ '/assets/images/66.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
-## 6. Give weight in lb, cost in USD and summarize recyclability, machinability and corrosion resistance of your design
+</h2>6. Give weight in lb, cost in USD and summarize recyclability, machinability and corrosion resistance of your design</h2>
 
 The wrench has a volume of 4.945 in³. Using the titanium density of approximately 0.160 lb/in³, its estimated weight is 0.791 lb.
 Granta lists the material price as $10.80–12.40 per lb. Using the midpoint of $11.60 per lb, the estimated material cost is $9.18. This estimate excludes machining costs and material waste.
 Granta indicates that the material is recyclable, although it is not listed as functionally recyclable. It lists a machining speed of 38.2 surface feet per minute. Granta rates the material’s resistance to both fresh and salt water as excellent, but notes that it is susceptible to stress corrosion cracking in chloride environments.
 
-# Reflection
+</h1>Reflection</h1>
 
 1. What other environmental, economic, safety, or aesthetic factors would you consider?
 I would consider the energy used to produce the titanium, material waste during machining, and whether the wrench could be recycled at the end of its life. I would also estimate manufacturing, labor, and shipping costs. For safety and usability, I would consider repeated loading, grip comfort, and sharp edges. The wrench should also have a clean finish and an easy-to-read torque scale.
