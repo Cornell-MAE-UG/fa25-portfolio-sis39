@@ -4,28 +4,31 @@ title: Materials Final Project
 image: /assets/images/Dissection.png
 ---
 
-## Design Using Hand Calculations
-<p align="center">
-  <img src="{{ '/assets/images/Hand.png' | relative_url }}" alt="AUV project image" width="600">
-</p>
-
-
-
 # Baseline Design Results 
 
 ## Hand Calculations:
 <p align="center">
-  <img src="{{ '/assets/images/Hand.png' | relative_url }}" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/11.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
 ## Baseline Design:
 The baseline ANSYS model predicted a maximum Z-direction normal stress of 151.8 ksi and a maximum total deformation of 0.544 in near the loaded end.
 <p align="center">
-  <img src="{{ '/assets/images/Hand.png' | relative_url }}" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/12.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
+
 <p align="center">
-  <img src="{{ '/assets/images/Hand.png' | relative_url }}" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/13.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
+
+<p align="center">
+  <img src="{{ '/assets/images/14.png' | relative_url }}" alt="AUV project image" width="600">
+</p>
+
+<p align="center">
+  <img src="{{ '/assets/images/15.png' | relative_url }}" alt="AUV project image" width="600">
+</p>
+
 # Questions
 1. How do the FEM and hand-calculated maximum normal stresses compare? If they differ significantly, why?
 The hand calculation predicted a maximum normal stress of 35.56 ksi, while the ANSYS model showed a maximum Z-direction normal stress of 151.8 ksi near the drive. The ANSYS value is higher because the hand calculation models the wrench as a simple beam, while the ANSYS model includes the drive–handle junction, where stress may concentrate. The peak may also depend on the mesh, so further mesh refinement would be needed to check it.
@@ -34,10 +37,16 @@ The hand calculation predicted a maximum normal stress of 35.56 ksi, while the A
 The hand calculation predicted a load-point deflection of 0.421 in, while ANSYS showed a maximum total deformation of 0.544 in near the loaded end. One contributing difference is that the ANSYS model used Structural Steel with a Young’s modulus of 200 GPa, while the hand calculation used 220.6 GPa. The lower modulus in ANSYS makes the model more flexible and increases its predicted deformation. The ANSYS value is the maximum total deformation; the displacement at the exact load point has not been checked separately.
 
 # My Design
+These calculations use a simplified uniform handle as a first-cut model. The final CAD design includes a widened head and fillets, so its local stresses and deflection were assessed using ANSYS. The crack calculation assumes an edge-crack geometry factor of 1.12.
+
+<p align="center">
+  <img src="{{ '/assets/images/16.png' | relative_url }}" alt="AUV project image" width="600">
+</p>
 
 ## 1. CAD Design:
+
 <p align="center">
-  <img src="{{ '/assets/images/Hand.png' | relative_url }}" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/haha.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
 ## 2. Material Description and Mechanical Properties
@@ -46,28 +55,24 @@ The revised wrench uses annealed Ti-6Al-4V titanium alloy. For the preliminary h
 ## 3. Diagram communicating how loads and boundary conditions were applied to model
 
 <p align="center">
-  <img src="{{ '/assets/images/Hand.png' | relative_url }}" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/boof.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
 
 ## 4. Contour plot of maximum normal stress from FEM
 <p align="center">
-  <img src="{{ '/assets/images/Hand.png' | relative_url }}" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/uno.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
 ## 5. Summarize results from FEM calculation showing maximum normal stress (anywhere) and load point deflection
 The FEM analysis predicted a maximum X-direction normal stress of 310.86 MPa (45.1 ksi) and a minimum of −312.78 MPa (−45.4 ksi). The maximum total deformation was 0.032484 m (1.279 in) at the loaded end of the handle. This is greater than the 1 in target, although displacement at the center of the loaded face was not checked separately. Using the magnitude of the largest X-direction normal stress, 45.4 ksi, and the lower Granta fatigue strength of 60.2 ksi gives a preliminary fatigue stress ratio of 60.2/45.4 = 1.33, below the required factor of 1.5. This is a simplified check; further analysis is needed to assess fatigue, yielding, and crack growth for the final geometry.
+
 <p align="center">
-  <img src="{{ '/assets/images/Hand.png' | relative_url }}" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/dos.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
+
 <p align="center">
-  <img src="{{ '/assets/images/Hand.png' | relative_url }}" alt="AUV project image" width="600">
-</p>
-<p align="center">
-  <img src="{{ '/assets/images/Hand.png' | relative_url }}" alt="AUV project image" width="600">
-</p>
-<p align="center">
-  <img src="{{ '/assets/images/Hand.png' | relative_url }}" alt="AUV project image" width="600">
+  <img src="{{ '/assets/images/66.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
 ## 6. Give weight in lb, cost in USD and summarize recyclability, machinability and corrosion resistance of your design
