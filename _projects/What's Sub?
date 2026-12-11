@@ -1,12 +1,11 @@
 ---
 layout: project
-title: Fluid-Mechanical Dissection
-description: "Fluid-mechanical dissection project for MAE3230"
+title: What's Sub?
 image: /assets/images/1.png
 ---
 
 
-# What’s Sub??
+<h1>What’s Sub??</h1>
 
 Topic of Interest: 6 DOF Autonomous Underwater Vehicle 
 By: Ei Thiri Kyaw, Badia Syed, Suri Skomra, Nayana Zachariah, Catherine Seo
@@ -16,9 +15,10 @@ By: Ei Thiri Kyaw, Badia Syed, Suri Skomra, Nayana Zachariah, Catherine Seo
   <img src="{{ '/assets/images/1.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
-Abstract: For this project, we aim to investigate the dynamics and control of a six-degree-of-freedom autonomous underwater vehicle (AUV), with a particular focus on its yaw motion. We chose this project because AUVs are widely used for ocean exploration and provide an interesting application of system dynamics and control theory. We plan to develop a mathematical model of the vehicle’s yaw dynamics, analyze its open-loop behavior, and investigate feedback control strategies for stability and command following. Additionally, we aim to examine how external disturbances, such as ocean currents, affect the vehicle’s motion and evaluate how effectively the controller rejects these disturbances.
+<h2>Abstract:</h2>
+For this project, we aim to investigate the dynamics and control of a six-degree-of-freedom autonomous underwater vehicle (AUV), with a particular focus on its yaw motion. We chose this project because AUVs are widely used for ocean exploration and provide an interesting application of system dynamics and control theory. We plan to develop a mathematical model of the vehicle’s yaw dynamics, analyze its open-loop behavior, and investigate feedback control strategies for stability and command following. Additionally, we aim to examine how external disturbances, such as ocean currents, affect the vehicle’s motion and evaluate how effectively the controller rejects these disturbances.
 
-## List of MAE 3260 concepts or skills used in this group work:
+<h2>List of MAE 3260 concepts or skills used in this group work:</h2>
 We used modeling with ODEs, transfer functions, state space models, block diagrams, open loop systems, parameter estimation, steady state behavior analysis, frequency response, passive design, bode plots, feedback control law, command following, and disturbance rejection. 
 
 Catherine: Acquired real time data, wrote introduction, defined ODE and transfer function, and estimated vehicle parameters.
@@ -27,7 +27,7 @@ Suri: Created state-space model and block diagram showing inputs, states, and ou
 Nayana: Drew bode plots and conducted an open-loop analysis to examine stability and other behaviors. I took away from the open loop analysis how the submarine lacks its own heading restoration so feedback control is required for accurate heading.
 Badia: Created two feedback controllers (P and PD controllers) and found controller parameters for specific criteria. My main takeaway from designing the feedback controller is that it’s a very fine balance trying to meet several criteria, especially with multiple types of controllers, such as the PD controller I explored. 
 
-## Introduction
+<h2>Introduction</h2>
 For a well-designed submarine, when the center of buoyancy (CoB) is above the center of gravity (CoG), the passive restoring torque in roll stabilizes the vehicle more easily even with less precise control. However, yaw has no passive hydrostatic restoring torque, so knowing the rotational inertia parameter is crucial to fine-tuning the submarine’s heading control.
 
 Cornell University Autonomous Underwater Vehicle Project Team, from which we got data, uses a Linear Quadratic Regulator controller, and we used a PD-equivalent system to derive our ODE since LQR uses angular position as its feedback state. 
@@ -37,7 +37,7 @@ Cornell University Autonomous Underwater Vehicle Project Team, from which we got
   <img src="{{ '/assets/images/2.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
-## Equations of Motion 
+<h2>Equations of Motion</h2> 
 An autonomous underwater vehicle (AUV) operates with six degrees of freedom, consisting of three translational motions (surge, sway, and heave) and three rotational motions (roll, pitch, and yaw). For the purposes of this study, we focused on the yaw motion of the vehicle, which describes its rotation about the vertical axis. This allows us to simplify the dynamic model by isolating the forces and moments that contribute to changes in the vehicle's heading.
 The primary forces and moments considered in the yaw motion of the AUV are:
 Thruster-generated torque: The thrusters generate forces that act at a distance from the vehicle's center of mass. These forces produce a net moment about the vertical axis, allowing the vehicle to change its heading.
@@ -80,7 +80,7 @@ Transfer function: outputinput=angular positionapplied torque=(s)T(s)=1Is2+bs
   <img src="{{ '/assets/images/5.png' | relative_url }}" alt="AUV project image" width="600">
 </p>
 
-## Open Loop Analysis
+<h2>Open Loop Analysis</h2>
 ODE: Id2dt2+bddt=𝜏(t) 
 The initial conditions are as follows:
 (0)=0
@@ -153,7 +153,7 @@ However, it settles at a different heading from its original heading.
 </p>
 
 
-## State Space
+<h2>State Space</h2>
 To model the submarine’s yaw motion, the following equation of motion was used: 
 I+b=(t)
 Where  is the submarine’s yaw angle,  is its yaw rate and  is its yaw acceleration. I represents the submarine’s rotational inertia and b is the rotational damping coefficient and I+b=(t) is the applied yaw torque. 
@@ -183,7 +183,7 @@ Because the output is the heading angle, y = x1, the output equation is as follo
 
 This model shows how the applied torque affects the submarine's yaw rate and, in turn, its heading angle. The damping term opposes the yaw rate, while the inertia determines how strongly the submarine accelerates in response to torque. 
 
-## Closed Loop- Feedback Controllers
+<h2>Closed Loop- Feedback Controllers</h2>
 
 Proportional (P) Controller
 To control our heading, we need some type of feedback controller. We began with using a simpler P-controller. Error is defined as e(t)=r(t) - (t). The proportional controller produces a control signal defined as u(t)=Kpe(t). Setting this equal to our equation of motion, Id2dt2+bddt=u(t), and using Laplace transformations, the closed loop transfer function is GCL(s)=KPIs2+bs+KP. When compared the standard second order transfer function, we get that n=KpI and =b2IKp . The transfer function for the control effort, GU(s)=U(s)ref(s)=K(Is2+bs)Is2+bs+KP and umax=Kp(ref-(0)), since (0)=0, then umax=Kpref.  
@@ -217,7 +217,7 @@ Adding a derivative controller will reduce overshoot but it also increases rise 
 
 Overall, the PD-controller works much better than just the P-controller alone because the PD controller finds a good balance between the percent overshoot, the settling time, and rise time. We would need a bit more specific information to limit the max control effort and that may help us figure out if we should further look into a proportional-integral controller or proportional-integral-derivative controller. 	
 
-## Conclusion
+<h2>Conclusion</h2>
 This case study explores the active submarine system’s ability to control heading underwater. We analyzed real data to develop estimate parameters that models the yaw dynamics and control performance 
 We used seven frequencies from sinusoidal inputs to develop the magnitude and phase responses for accuracy heading response. The effective rotational inertia and hydrodynamic damping coefficient were estimated to be 13.32 kg·m² and 13.92 N·m·s/rad, respectively. The open-loop analysis shows that the system is marginally stable for natural response. The time constant was calculated to be 0.957 seconds.
 The Bode plot showed increasing magnitude amplification and phase lag for higher frequencies, making the heading less accurate. We then explored adding a P-controller and PD-controller to make the heading more accurate. We made constraints on the rise time and overshoot to decide the value of the controller constants. We found that the PD controller worked better than the P-controller to balance both the rise time and max overshoot. In the future, we could also explore a PID controller to see if we can optimize the system more. Overall, this analysis builds a foundation for future controller adjustments and improvements in the submarine's heading stability and tracking accuracy. 
